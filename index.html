@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>The ZukaMa · សាកល្បងបញ្ចូលហ្គេម</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3.8 5.5v6q.2 6.4 8.2 10.5 8-4.1 8.2-10.5v-6zM12 7.5v5m0 3.5v.1"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3.1 12.1a2 2 0 0 0 2 1.5h7.6a2 2 0 0 0 1.9-1.5l2-8.1H6"/><circle cx="10" cy="20.5" r="1"/><circle cx="18" cy="20.5" r="1"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M2.8 3h9l9.1 9.2a1.9 1.9 0 0 1 0 2.7l-6.2 6.2a1.9 1.9 0 0 1-2.7 0L2.8 12z"/><circle cx="7.9" cy="8" r="1.25"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20.5 10V8a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4h12v4M3 4v14a2 2 0 0 0 2 2h13.5a2 2 0 0 0 2-2v-2"/><path d="M22 10h-5a3 3 0 0 0 0 6h5zM17.3 13h.2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.2 4v5.5h5.5M3.3 9.2a9 9 0 1 1 .6 7.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h17M14 5l7 7-7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.7v5.5l3.7 2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m0-3v.1M14 18v3h3m4 0h-.1"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.5 2.3c-1.5 1-1.8 1.2-1.8 2.2M12 17v.1"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6zm13 0v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="m5 2 3.5 2L12 2l3.5 2L19 2v20l-3.5-2-3.5 2-3.5-2L5 22zM9 9h6m-6 5h5"/></symbol>
+  </svg>
+  <div class="ribbon"><span data-icon="shield"></span><span data-t="ribbon"></span></div>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><span id="brand-mark"></span>The ZukaMa</div>
+      <nav class="main-tabs" data-label="mode">
+        <button type="button" data-mode="buy" aria-pressed="true" aria-controls="buy"><span data-icon="cart"></span><span data-t="topUp"></span></button>
+        <button type="button" data-mode="sell" aria-pressed="false" aria-controls="sell"><span data-icon="tag"></span><span data-t="trade"></span></button>
+      </nav>
+      <div class="tools">
+        <div class="wallet" data-label="wallet"><span data-icon="wallet"></span><span class="wallet-title" data-t="wallet"></span><strong data-balance aria-live="polite"></strong></div>
+        <div class="languages" role="group" data-label="language">
+          <button type="button" data-lang="km" lang="km" aria-label="ភាសាខ្មែរ">KM</button>
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        </div>
+        <button type="button" id="reset" data-label="reset"><span data-icon="reset"></span><span data-t="reset"></span></button>
+      </div>
+    </div>
+  </header>
+  <noscript>Please enable JavaScript to run this local demo. សូមបើក JavaScript ដើម្បីសាកល្បង។</noscript>
+  <main class="wrap">
+    <div class="intro">
+      <h1 id="headline"></h1>
+      <dl class="stats">
+        <div><dt data-t="balance"></dt><dd data-balance></dd></div>
+        <div><dt data-t="buyOrders"></dt><dd id="buys"></dd></div>
+        <div><dt data-t="sellOrders"></dt><dd id="sales"></dd></div>
+      </dl>
+    </div>
+    <p id="volatile" class="warning" data-t="temporary" hidden></p>
+    <section id="buy" class="columns" data-label="topUp">
+      <div class="stack">
+        <section class="panel game-panel">
+          <h2 id="choose-game"><span class="step">1</span><span data-t="chooseGame"></span></h2>
+          <div id="games" class="games" role="group" aria-labelledby="choose-game"></div>
+        </section>
+        <section class="panel packages-panel">
+          <div class="title-line"><h2 id="choose-pack"><span class="step">2</span><span data-t="choosePack"></span></h2><span class="muted" id="pack-count"></span></div>
+          <div id="packages" class="packages" role="group" aria-labelledby="choose-pack"></div>
+          <p id="package-error" class="error" role="alert"></p>
+        </section>
+      </div>
+      <form class="panel checkout" id="checkout" novalidate autocomplete="off">
+        <h2><span class="step">3</span><span data-t="checkout"></span></h2>
+        <div class="fields" id="players"></div>
+        <div class="promo">
+          <div class="title-line"><label for="promo" data-t="promo"></label><button id="codes" class="link" type="button" data-t="viewCodes"></button></div>
+          <div class="inline">
+            <div class="input-icon"><span data-icon="ticket"></span><input id="promo" maxlength="16" data-ph="codeHint" spellcheck="false" aria-describedby="promo-msg"></div>
+            <button class="secondary" id="apply" type="button"></button>
+          </div>
+          <p id="promo-msg" role="status"></p>
+        </div>
+        <fieldset class="methods">
+          <legend data-t="payment"></legend>
+          <label>
+            <input type="radio" name="method" value="wallet" checked>
+            <span data-icon="wallet"></span><span data-t="wallet"></span><strong data-balance></strong>
+          </label>
+          <label>
+            <input type="radio" name="method" value="qr">
+            <span data-icon="qr"></span><span data-t="qr"></span>
+          </label>
+        </fieldset>
+        <div id="basket" aria-live="polite"></div>
+        <p class="error" id="checkout-error" role="alert"></p>
+        <button id="pay" class="primary full" type="submit"><span id="pay-label"></span><span data-icon="arrow"></span></button>
+        <p class="footnote"><span data-icon="shield"></span><span data-t="fakeOnly"></span></p>
+      </form>
+    </section>
+    <section id="sell" data-label="trade" hidden>
+      <div class="segments" role="group" data-label="trade">
+        <button type="button" data-sub="instant" aria-pressed="true" aria-controls="instant" data-t="instant"></button>
+        <button type="button" data-sub="market" aria-pressed="false" aria-controls="market" data-t="market"></button>
+      </div>
+      <form id="instant" class="columns" novalidate autocomplete="off">
+        <div class="panel stack">
+          <div>
+            <h2 id="items-title"><span class="step">1</span><span data-t="itemType"></span></h2>
+            <div id="items" role="group" aria-labelledby="items-title"></div>
+          </div>
+          <div>
+            <h2 id="value-title"><span class="step">2</span><span data-t="value"></span></h2>
+            <div id="presets" role="group" aria-labelledby="value-title"></div>
+            <div id="custom-wrap" hidden>
+              <label for="custom" data-t="customValue"></label>
+              <input id="custom" inputmode="decimal" placeholder="1.00 – 500.00" maxlength="8" aria-describedby="custom-error">
+              <p class="error" id="custom-error" role="alert"></p>
+            </div>
+          </div>
+          <p class="warning"><span data-icon="shield"></span><span data-t="warning"></span></p>
+          <div class="fields">
+            <div><label for="serial" data-t="serial"></label><input id="serial" maxlength="32" placeholder="DEMO-1234" spellcheck="false" aria-describedby="serial-error"><p class="error" id="serial-error" role="alert"></p></div>
+            <div><label for="note" data-t="note"></label><input id="note" maxlength="120" data-ph="noteHint" aria-describedby="note-error"><p class="error" id="note-error" role="alert"></p></div>
+          </div>
+        </div>
+        <div class="panel quote">
+          <h2 data-t="quote"></h2>
+          <div id="quote-info" aria-live="polite"></div>
+          <button id="sell-button" class="primary full" type="submit"><span data-t="sellNow"></span><span data-icon="arrow"></span></button>
+          <p class="footnote" data-t="creditNote"></p>
+        </div>
+      </form>
+      <section id="market" class="columns" data-label="market" hidden>
+        <div>
+          <div class="title-line">
+            <h2 data-t="listings"></h2>
+            <span class="muted" id="listing-count"></span>
+            <button class="link" id="jump-post" type="button" aria-controls="post"><span data-icon="plus"></span><span data-t="post"></span></button>
+          </div>
+          <div id="listings"></div>
+        </div>
+        <form id="post" class="panel stack" autocomplete="off" novalidate>
+          <h2 data-t="create"></h2>
+          <p class="warning"><span data-icon="shield"></span><span data-t="warning"></span></p>
+          <div><label for="listing-title" data-t="title"></label><input id="listing-title" data-ph="titleHint" maxlength="60" aria-describedby="listing-title-error"><p class="error" role="alert" id="listing-title-error"></p></div>
+          <div><label for="category" data-t="category"></label><select id="category"></select></div>
+          <div><label for="asking" data-t="asking"></label><input id="asking" placeholder="1.00 – 500.00" inputmode="decimal" maxlength="8" aria-describedby="asking-error"><p class="error" id="asking-error" role="alert"></p></div>
+          <div><label for="description" data-t="description"></label><textarea id="description" maxlength="180" rows="3" data-ph="descHint" aria-describedby="description-error"></textarea><p class="error" id="description-error" role="alert"></p></div>
+          <button class="primary" type="submit"><span data-icon="plus"></span><span data-t="post"></span></button>
+          <p id="posted" class="success" role="status"></p>
+        </form>
+      </section>
+    </section>
+    <section class="panel history">
+      <div class="title-line">
+        <h2 id="activity-title"><span data-icon="clock"></span><span data-t="activity"></span></h2>
+        <div id="filters" class="segments" role="group" aria-labelledby="activity-title">
+          <button type="button" data-filter="all" data-t="all" aria-pressed="true"></button>
+          <button type="button" data-filter="buy" data-t="buy"></button>
+          <button type="button" data-filter="sell" data-t="sell"></button>
+          <button type="button" data-filter="listing" data-t="listings"></button>
+        </div>
+      </div>
+      <div id="orders" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap"><strong>The ZukaMa</strong><span data-t="footer"></span></footer>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="title-line"><h2 id="modal-title"></h2><button id="close" type="button" data-label="close"><span data-icon="x"></span></button></div>
+    <div id="modal-content"></div>
+  </dialog>
+</body>
+</html>
